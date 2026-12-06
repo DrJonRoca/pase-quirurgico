@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Pase quirúrgico: práctica de cinco minutos</title>
+<style>
+:root {color-scheme:light; font:1rem/1.6 system-ui,sans-serif; color:#163631; background:#edf5f2}
+body {margin:0} main {max-width:45rem; margin:auto; padding:1.2rem}
+header,section {background:white; border:1px solid #bfd4ce; border-radius:.9rem; margin:1rem 0; padding:1.1rem}
+header {background:#143d34;color:white} h1,h2 {line-height:1.2}
+summary,button {cursor:pointer} details {padding:.6rem 0 .6rem .5rem; border-top:1px solid #bfd4ce}
+summary {font-weight:650} input,button {margin:.3rem; padding:.45rem}
+label {display:block; padding:.25rem} button {background:#143d34;color:#fff;border:0;border-radius:.35rem;font:inherit}
+:focus-visible {outline:3px solid #b45c00;outline-offset:3px}
+</style>
+</head>
+<body><main>
+<header><p>Simulación docente · sin cuenta ni conexión</p>
+<h1>Pase quirúrgico</h1><p>Practica cómo entregar un pendiente y confirmar que quedó entendido.</p></header>
+<section aria-labelledby="sesion"><h2 id="sesion">Una ronda en cinco minutos</h2>
+<ol><li>Elige quién entrega y quién recibe. Solo quien entrega lee la tarjeta.</li>
+<li>Da el pase en un minuto. Quien recibe lo repite sin ver la tarjeta.</li>
+<li>Abre la clave, marca lo que se dijo y corrige una omisión. Intercambien roles.</li></ol></section>
+<section aria-labelledby="casos"><h2 id="casos">Tres casos ficticios</h2>
+<details><summary>A · Cambio de aula</summary><p>El aula de la práctica cambió. La residente que recibe el turno se encarga de actualizar el pizarrón de simulación antes de las 07:15. Cierra el pendiente cuando los dos equipos confirmen que vieron el cambio.</p><details><summary>Mostrar clave A</summary><p>Actualizar el pizarrón · residente entrante · antes de las 07:15 · confirmación de los dos equipos.</p></details></details>
+<details><summary>B · Equipo de simulación</summary><p>Falta devolver un puerto de entrenamiento al laboratorio. El coordinador del taller debe dejarlo en el armario de prácticas antes de las 16:00. Cierra el pendiente cuando la persona encargada del almacén compruebe que está en su sitio y marque la devolución.</p><details><summary>Mostrar clave B</summary><p>Devolver el puerto al armario · coordinador del taller · antes de las 16:00 · devolución comprobada y marcada por almacén.</p></details></details>
+<details><summary>C · Lista del taller</summary><p>Dos equipos usan versiones distintas de la lista de material de un taller ficticio. La residente encargada de docencia debe sustituir la versión vieja en la carpeta de práctica antes de las 12:30. Cierra el pendiente cuando ambos equipos hayan abierto el archivo actualizado.</p><details><summary>Mostrar clave C</summary><p>Sustituir la lista vieja · residente encargada de docencia · antes de las 12:30 · ambos equipos abrieron la versión actualizada.</p></details></details>
+</section>
+<section><h2>Rúbrica de autoevaluación</h2><p>Un punto por cada elemento que la otra persona pudo repetir.</p>
+<fieldset id="rubrica"><legend>Elementos del pase</legend>
+<label><input type="checkbox"> Tarea concreta</label>
+<label><input type="checkbox"> Persona responsable</label>
+<label><input type="checkbox"> Hora límite</label>
+<label><input type="checkbox"> Evidencia de cierre</label>
+</fieldset><p><output id="puntaje" aria-live="polite">0 de 4</output></p>
+<button type="button" id="reiniciar">Reiniciar rúbrica</button>
+<noscript><p>Si JavaScript está desactivado, cuenta las casillas manualmente.</p></noscript></section>
+<footer><p>Situaciones inventadas. No escribas ni publiques datos de pacientes. No es un expediente, protocolo ni instrumento validado.</p></footer>
+</main>
+<script>
+const checks = [...document.querySelectorAll('#rubrica input')];
+const output = document.getElementById('puntaje');
+function updateScore() {
+  output.textContent = checks.filter(check => check.checked).length + ' de ' + checks.length;
+}
+for (const check of checks) check.addEventListener('change', updateScore);
+document.getElementById('reiniciar').addEventListener('click', () => {
+  for (const check of checks) check.checked = false;
+  updateScore();
+  checks[0].focus();
+});
+updateScore();
+</script>
+</body></html>
